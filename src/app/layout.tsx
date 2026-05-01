@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Sora } from "next/font/google";
 import { MarketingLayout } from "@/components/layout/MarketingLayout";
 import { site } from "@/lib/site-config";
+import { siteImages } from "@/lib/site-images";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -22,6 +23,10 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.tagline,
+  icons: {
+    icon: [{ url: siteImages.logo, type: "image/png" }],
+    apple: [{ url: siteImages.logo, type: "image/png" }],
+  },
   keywords: [
     "USTechie",
     "IT consulting",
