@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --lp-navy: #1800ad;
+  --lp-accent: #f40707;
+  --lp-accent-strong: #c90305;
+  --lp-sky: #2a18c4;
+  --lp-iris: #4538d4;
+  --lp-void: #fafafa;
+  --lp-surface: #ffffff;
+  --lp-elevated: #f4f4f5;
+  --lp-card: #ffffff;
+  --lp-text: #171717;
+  --lp-muted: #525252;
+  --lp-border: rgba(23, 23, 23, 0.1);
+  --lp-glow: rgba(244, 7, 7, 0.22);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-lp-void: var(--lp-void);
+  --color-lp-navy: var(--lp-navy);
+  --color-lp-surface: var(--lp-surface);
+  --color-lp-elevated: var(--lp-elevated);
+  --color-lp-card: var(--lp-card);
+  --color-lp-accent: var(--lp-accent);
+  --color-lp-accent-strong: var(--lp-accent-strong);
+  --color-lp-sky: var(--lp-sky);
+  --color-lp-iris: var(--lp-iris);
+  --color-lp-text: var(--lp-text);
+  --color-lp-muted: var(--lp-muted);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--lp-void);
+  color: var(--lp-text);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(24, 0, 173, 0.12);
+  color: var(--lp-text);
+}
+
+.mesh-gradient {
+  background: radial-gradient(ellipse 100% 80% at 50% 0%, rgba(24, 0, 173, 0.06), transparent 55%);
+}
+
+.grid-overlay {
+  background-image: none;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 80s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none !important;
+  }
 }
